@@ -1,6 +1,6 @@
 ---
 name: keep-cache-warm
-description: Keeps a thread's prompt cache alive while it waits on a long background job. Checks how long the provider's cache lasts, then wakes the thread just before it expires for a one-word reply. Use before waiting on a job that may outlast the cache, such as model training, a long build, a large test suite or a data export. In Claude Code, use it on main threads only, where a subscription gets a 1-hour cache. Measured on a month of real Claude Code sessions, it would make returning from a long job about 13x cheaper, an estimated saving of 93%.
+description: Keeps the prompt cache from expiring during long waits. Use on a main thread before waiting on a background job that may take over 50 minutes, or over 5 minutes if the cache lasts only 5, such as training, builds or long tests.
 ---
 
 # Keep the cache warm
